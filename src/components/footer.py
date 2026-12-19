@@ -2,24 +2,20 @@ import streamlit as st
 
 
 def footer_home():
-    logo_url = "https://i.ibb.co/4r5X1FY/apnacollege.png"
-    
-    st.markdown(f"""
-        <div style="margin-top:2rem; display:flex; gap:6px; justify-content:center; items-align:center">
-        <p style="font-weight:bold; color:white;"> Created with ❤️ by </p>  
-        <img src='{logo_url}' style='max-height:25px' />
+    st.markdown("""
+        <div style="margin-top:2.25rem; display:flex; align-items:center; justify-content:center; gap:8px;">
+            <p style="font-weight:600; color:#FFFFFF; margin:0; font-size:0.95rem;">
+                NetraHazir &middot; Built by Vishal Sahani
+            </p>
         </div>
-                
-                """, unsafe_allow_html=True)
+    """, unsafe_allow_html=True)
 
 
 def footer_dashboard():
-    logo_url = "https://i.ibb.co/4r5X1FY/apnacollege.png"
-    
-    st.markdown(f"""
-        <div style="margin-top:2rem; display:flex; gap:6px; justify-content:center; items-align:center">
-        <p style="font-weight:bold; color:black;"> Created with ❤️ by </p>  
-        <img src='{logo_url}' style='max-height:25px' />
+    st.markdown("""
+        <div style="margin-top:2.25rem; display:flex; align-items:center; justify-content:center; gap:8px;">
+            <p style="font-weight:600; color:#0F172A; margin:0; font-size:0.95rem;">
+                NetraHazir &middot; Built by Vishal Sahani
+            </p>
         </div>
-                
-                """, unsafe_allow_html=True)
+    """, unsafe_allow_html=True)
