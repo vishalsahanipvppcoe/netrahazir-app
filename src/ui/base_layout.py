@@ -228,6 +228,12 @@ def style_base_layout():
                 transform: scale(1.02);
             }
 
+            /* Keep keyboard-shortcut hints crisp white at full opacity (WCAG AA 5.70:1) */
+            button[data-testid^="stBaseButton-"] kbd {
+                color: #FFFFFF !important;
+                opacity: 1 !important;
+            }
+
             /* Disabled buttons remain clearly legible */
             button[data-testid^="stBaseButton-"]:disabled {
                 opacity: 0.55 !important;
