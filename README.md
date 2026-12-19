@@ -1,5 +1,8 @@
 # NetraHazir — Intelligent AI Attendance System
 
+Live demo: https://netrahazir-attendance.streamlit.app  
+Landing page: https://netrahazir-landing.vercel.app
+
 AI-powered classroom attendance app built with **Streamlit**, **Supabase**, **dlib** face recognition, and **Resemblyzer** voice verification.
 
 Built by **Vishal Sahani**.
