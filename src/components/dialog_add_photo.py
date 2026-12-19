@@ -19,6 +19,7 @@ def add_photos_dialog():
         type_camera = "primary" if st.session_state.photo_tab == 'camera' else 'tertiary'
         if st.button('Camera', type=type_camera, width='stretch'):
             st.session_state.photo_tab = 'camera'
+            st.rerun(scope="fragment")
 
 
 
@@ -26,6 +27,7 @@ def add_photos_dialog():
         type_upload = "primary" if st.session_state.photo_tab == 'upload' else 'tertiary'
         if st.button('Upload photos', type=type_upload, width='stretch'):
             st.session_state.photo_tab = 'upload'
+            st.rerun(scope="fragment")
 
     if st.session_state.photo_tab == 'camera':
         cam_photo = st.camera_input('Take Snapshot', key='dialog_cam')

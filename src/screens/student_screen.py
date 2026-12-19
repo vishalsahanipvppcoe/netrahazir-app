@@ -59,6 +59,8 @@ def student_dashboard():
             stats_map[sid]['attended'] += 1
 
 
+    if not subjects:
+        st.info("You are not enrolled in any subjects yet. Click the button above to enroll in a subject.")
     cols = st.columns(2)
     for i, sub_node in enumerate(subjects):
         sub = sub_node['subjects']
@@ -106,7 +108,7 @@ def student_screen():
             st.session_state['login_type'] = None
             st.rerun()
 
-    st.header('Login using FaceID', text_alignment='center')
+    st.header('Login with FaceID', text_alignment='center')
     st.space()
     st.space()
     
@@ -142,16 +144,16 @@ def student_screen():
     if show_registration:
         with st.container(border=True):
             st.header('Register new Profile')
-            new_name = st.text_input("Enter your name", placeholder='E.g. Hamza Rizvi')
+            new_name = st.text_input("Enter your full name", placeholder='Hamza Rizvi')
 
-            st.subheader('Optional : Voice Enrollment')
-            st.info("Enroll your for voice only attendance")
+            st.subheader('Optional: Voice Enrollment')
+            st.info("Enroll your voice for voice-only attendance.")
 
 
             audio_data = None
 
             try:
-                audio_data = st.audio_input('Record a short phrase like I am present, My name is Akash.')
+                audio_data = st.audio_input("Record a short phrase (e.g., 'Hello, this is my voice. Speak something for 20-30 seconds')")
             except Exception:
                 st.error('Audio Data failed!')
 

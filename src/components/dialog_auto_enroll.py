@@ -5,7 +5,7 @@ from src.database.config import supabase
 import time
 
 
-@st.dialog("Quick Enrollment")
+@st.dialog("Quick Enrollment ⚡")
 def auto_enroll_dialog(subject_code):
     student_id = st.session_state.student_data['student_id']
 
@@ -26,16 +26,16 @@ def auto_enroll_dialog(subject_code):
             st.query_params.clear()
             st.rerun()
         return
-    st.markdown(f'Would you like to enroll in **{subject['name']}**?')
+    st.markdown(f"Would you like to enroll in **{subject['name']} ({subject_code})**?")
 
     col1, col2 = st.columns(2)
 
     with col1:
-        if st.button('No thanks'):
+        if st.button('No, Discard'):
             st.query_params.clear()
             st.rerun()
     with col2:
-        if st.button('Yes enroll now!', type='primary', width='stretch'):
+        if st.button('Yes, Enroll Now', type='primary', width='stretch'):
             enroll_student_to_subject(student_id, subject['subject_id'])
             st.success('Joined succesfully!')
             st.query_params.clear()

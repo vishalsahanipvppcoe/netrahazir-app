@@ -19,6 +19,9 @@ def voice_attendance_dialog(selected_subject_id):
     audio_data = st.audio_input("Record classroom audio")
 
     if st.button('Analyze Audio', width='stretch', type='primary'):
+        if not audio_data:
+            st.warning('Please record classroom audio first.')
+            return
         with st.spinner('Prcessing Audio data'):
             enrolled_res = supabase.table('subject_students').select("*, students(*)").eq('subject_id',selected_subject_id ).execute()
             enrolled_students = enrolled_res.data
@@ -52,7 +55,7 @@ def voice_attendance_dialog(selected_subject_id):
                 results.append({
                     "Name": student['name'],
                     "ID": student['student_id'],
-                    "Source": score if is_present else "-",
+                    "Match Score": f"{score:.2f}" if is_present else "-",
                     "Status": "✅ Present" if is_present else "❌ Absent"
                 })
 
